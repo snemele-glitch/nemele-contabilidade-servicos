@@ -406,35 +406,50 @@
 })();
 </script>
 <script>
-/* Música ambiente composta e gerada no próprio navegador (Web Audio API).
-   Composição original: não usa arquivo de áudio nem música de terceiros, portanto sem direitos autorais a pagar.
+/* Música ambiente "chá da tarde": piano suave e jazzístico, composto e gerado no próprio navegador (Web Audio API).
+   Composição original: não usa arquivo de áudio nem música de terceiros, portanto sem direitos autorais.
    Navegadores só liberam som após a primeira interação do visitante, por isso ela começa no primeiro toque, clique ou tecla. */
 (function(){
-  var ctx,master,started=false,step=0;
-  var chords=[[48,55,60,64,71],[45,52,57,60,67],[41,48,53,57,64],[43,50,55,59,62]];
-  var scale=[72,74,76,79,81,84];
+  var ctx,out,started=false,bar=0;
+  var BEAT=60/66; /* andamento lento, 66 bpm */
+  /* progressão suave: Fmaj9 - Em7 - Dm9 - G13 - Cmaj9 - Am9 - Dm9 - G7sus */
+  var prog=[
+    {b:41,c:[57,60,64,67]},{b:40,c:[55,59,62,67]},{b:38,c:[57,60,64,65]},{b:43,c:[53,57,59,64]},
+    {b:36,c:[55,59,62,64]},{b:45,c:[55,59,60,64]},{b:38,c:[57,60,64,65]},{b:43,c:[53,57,60,62]}
+  ];
+  var mel=[76,79,81,84,79,76,74,72];
   function f(m){return 440*Math.pow(2,(m-69)/12)}
-  function note(m,t,dur,vol,type){
-    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f(m);o.detune.value=(Math.random()-.5)*8;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.linearRampToValueAtTime(0,t+dur);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);
+  function piano(m,t,vel,len){
+    var g=ctx.createGain();g.connect(out);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.012);
+    g.gain.exponentialRampToValueAtTime(vel*.35,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    [[1,1],[2,.32],[3,.1],[4,.05]].forEach(function(h){
+      var o=ctx.createOscillator(),hg=ctx.createGain();o.type='sine';o.frequency.value=f(m)*h[0];
+      o.detune.value=(Math.random()-.5)*6;hg.gain.value=h[1];o.connect(hg);hg.connect(g);o.start(t);o.stop(t+len+.05);
+    });
   }
-  function bar(){
-    var t=ctx.currentTime+.05,c=chords[step%chords.length];
-    c.forEach(function(m){note(m,t,6.5,.05,'sine');note(m+12,t,6.5,.012,'triangle')});
-    for(var i=0;i<4;i++){if(Math.random()<.6)note(scale[Math.floor(Math.random()*scale.length)],t+i*1.25+Math.random()*.2,2.2,.035,'sine')}
-    step++;
+  function play(){
+    var t=ctx.currentTime+.08,p=prog[bar%prog.length],hum=function(){return (Math.random()-.5)*.04};
+    piano(p.b,t,.16,BEAT*4.2);                                   /* baixo */
+    p.c.forEach(function(m,i){piano(m,t+i*.05+hum(),.07,BEAT*4)}); /* acorde dedilhado leve */
+    var arp=[p.c[0]+12,p.c[2],p.c[1]+12,p.c[3]];                   /* arpejo calmo */
+    arp.forEach(function(m,i){if(Math.random()<.8)piano(m,t+BEAT*(i+.5)+hum(),.045,BEAT*2)});
+    if(bar%2===0){var m=mel[Math.floor(Math.random()*mel.length)];  /* melodia ocasional */
+      piano(m,t+BEAT*2+hum(),.06,BEAT*3);if(Math.random()<.5)piano(m-3,t+BEAT*3+hum(),.045,BEAT*2.5);}
+    bar++;
   }
   function start(){
     if(started)return;started=true;
     evs.forEach(function(e){window.removeEventListener(e,start,true)});
     try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
-    master=ctx.createGain();master.gain.value=0;
-    var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
-    var dl=ctx.createDelay();dl.delayTime.value=.42;var fb=ctx.createGain();fb.gain.value=.35;
-    master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);
-    ctx.resume();master.gain.linearRampToValueAtTime(.4,ctx.currentTime+3);
-    bar();setInterval(bar,5000);
+    out=ctx.createGain();out.gain.value=0;
+    var warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=2200;warm.Q.value=.3;
+    var master=ctx.createGain();master.gain.value=1;
+    var dl=ctx.createDelay();dl.delayTime.value=.31;var fb=ctx.createGain();fb.gain.value=.28;var wet=ctx.createGain();wet.gain.value=.35;
+    out.connect(warm);warm.connect(master);warm.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
+    master.connect(ctx.destination);
+    ctx.resume();out.gain.linearRampToValueAtTime(.55,ctx.currentTime+3);
+    play();setInterval(play,BEAT*4*1000);
   }
   var evs=['pointerdown','touchend','keydown','click'];
   evs.forEach(function(e){window.addEventListener(e,start,true)});
