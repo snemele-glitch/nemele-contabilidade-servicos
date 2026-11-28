@@ -164,6 +164,23 @@
   .split.on .cpfcard .stamp{opacity:1;animation:stampIn .5s .6s cubic-bezier(.3,1.6,.5,1) both}
   @keyframes stampIn{from{transform:translate(248px,170px) rotate(-10deg) scale(2.2)}to{transform:translate(248px,170px) rotate(-10deg) scale(1)}}
 
+
+  /* Fotos */
+  .img.photo{background-size:cover}
+  .img.photo::after{display:none}
+  .img.photo img,.photo-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  .img.photo::before,.photo-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,25,50,.65),rgba(5,25,50,.05) 60%);z-index:1;pointer-events:none}
+  .card:hover .img.photo img{transform:scale(1.08)}
+  .img.photo .badge{position:absolute;left:14px;bottom:12px;z-index:2;height:58px;padding:6px 8px;border-radius:6px;background:rgba(10,30,60,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex}
+  .card .img.photo .badge svg.ill{height:100%;width:auto}
+  .photo-art::before{display:none}
+  .photo-art img{animation:kb 20s ease-in-out infinite alternate}
+  .split:hover .photo-art img{animation-play-state:paused}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-1%)}}
+  .chip-ok{position:absolute;z-index:2;left:20px;bottom:20px;display:flex;align-items:center;gap:8px;background:#fff;color:var(--text);font-weight:600;font-size:15px;padding:10px 16px 10px 12px;border-radius:4px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,.8,.2,1) .6s}
+  .split .art .chip-ok svg{width:24px;height:24px;flex:none;color:#fff;background:#107c10;border-radius:50%;padding:4px}
+  .split.on .chip-ok{opacity:1;transform:none}
+
   /* Faixa rolando */
   .marquee{overflow:hidden;background:var(--navy);padding:16px 0}
   .track{display:flex;gap:48px;width:max-content;animation:slide 34s linear infinite}
@@ -245,13 +262,14 @@
       <a href="#pf">Pessoa física</a>
       <a href="#pj">Empresas e MEI</a>
       <a href="#como">Como funciona</a>
+      <a href="#sites">Sites</a>
       <a href="#orcamento">Orçamento</a>
     </nav>
     <a class="right" href="https://wa.me/5531995585533" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>(31) 99558-5533</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
   <div class="menu" id="menu">
-    <a href="#servicos">Serviços</a><a href="#pf">Pessoa física</a><a href="#pj">Empresas e MEI</a><a href="#como">Como funciona</a><a href="#orcamento">Orçamento</a>
+    <a href="#servicos">Serviços</a><a href="#pf">Pessoa física</a><a href="#pj">Empresas e MEI</a><a href="#como">Como funciona</a><a href="#sites">Criação de sites</a><a href="#orcamento">Orçamento</a>
     <a href="https://wa.me/5531995585533" target="_blank" rel="noopener">WhatsApp (31) 99558-5533</a>
   </div>
 </header>
@@ -297,6 +315,7 @@
     <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Declarações pendentes</a></li>
     <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Parcelamentos</a></li>
     <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Certidões</a></li>
+    <li><a href="#sites"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h4"/></svg></span>Criação de sites</a></li>
   </ul>
 </nav>
 
@@ -308,28 +327,28 @@
     </div>
     <div class="cards">
       <article class="card reveal">
-        <div class="img g1"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <div class="img g1 photo"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="badge"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
   <circle class="ring" cx="60" cy="49" r="42" stroke-width="1.5" stroke-dasharray="3 7" opacity=".5"/>
   <path class="draw" pathLength="1" d="M60 12l26 10v24c0 19-11 32-26 40-15-8-26-21-26-40V22z" stroke-width="3"/>
   <path class="draw" pathLength="1" style="--dd:.9s" d="M47 49l9 9 17-19" stroke-width="4"/>
-</svg></div>
+</svg></span></div>
         <div class="body"><h3>Regularização de pendências</h3><p>Levanto tudo o que está em aberto na Receita e resolvo, para você voltar a ter certidão negativa.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20regularizar%20minhas%20pend%C3%AAncias." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
       <article class="card reveal">
-        <div class="img g2"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <div class="img g2 photo"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="badge"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
   <rect class="draw" pathLength="1" x="32" y="10" width="50" height="76" rx="4" stroke-width="3"/>
   <path class="write" pathLength="1" d="M42 28h30" stroke-width="3"/>
   <path class="write" pathLength="1" style="--wd:.5s" d="M42 40h30" stroke-width="3"/>
   <path class="write" pathLength="1" style="--wd:1s" d="M42 52h30" stroke-width="3"/>
   <path class="write" pathLength="1" style="--wd:1.5s" d="M42 64h18" stroke-width="3"/>
   <g class="send"><circle cx="86" cy="76" r="13" fill="#00695c" stroke-width="3"/><path d="M81 81l10-10M84 71h7v7" stroke-width="3"/></g>
-</svg></div>
+</svg></span></div>
         <div class="body"><h3>Declarações pendentes do CNPJ</h3><p>Entrego as declarações pendentes da sua empresa e do MEI, como DAS e DASN-SIMEI, para evitar multas.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20de%20ajuda%20com%20as%20obriga%C3%A7%C3%B5es%20do%20meu%20CNPJ." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
       <article class="card reveal">
-        <div class="img g3"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <div class="img g3 photo"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="badge"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
   <path class="draw" pathLength="1" d="M22 12v72h78" stroke-width="3"/>
   <rect class="bar" x="32" y="26" width="11" height="58" rx="1.5" fill="rgba(255,255,255,.9)" stroke="none"/>
   <rect class="bar" style="--bd:.15s" x="50" y="40" width="11" height="44" rx="1.5" fill="rgba(255,255,255,.75)" stroke="none"/>
@@ -337,12 +356,12 @@
   <rect class="bar" style="--bd:.45s" x="86" y="68" width="11" height="16" rx="1.5" fill="rgba(255,255,255,.45)" stroke="none"/>
   <path class="draw" pathLength="1" style="--dd:.9s" d="M37 18l18 14 18 14 18 14" stroke-width="2.5" stroke-dasharray="1"/>
   <circle class="dot" cx="91" cy="60" r="4" fill="#fff" stroke="none"/>
-</svg></div>
+</svg></span></div>
         <div class="body"><h3>Acompanhamento de parcelamentos</h3><p>Solicito o parcelamento, emito as guias todo mês e controlo os vencimentos para ele não ser cancelado.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20ajuda%20com%20parcelamento." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
       <article class="card reveal">
-        <div class="img g4"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <div class="img g4 photo"><img src="https://images.unsplash.com/photo-1554224155-cfa08c2a758f?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="badge"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
   <path class="draw" pathLength="1" d="M30 8h38l16 16v62a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" stroke-width="3"/>
   <path class="draw" pathLength="1" style="--dd:.5s" d="M68 8v16h16" stroke-width="3"/>
   <text x="36" y="40" fill="#fff" stroke="none" font-size="17" font-weight="700" letter-spacing="1" font-family="inherit">IR</text>
@@ -350,7 +369,7 @@
   <path class="write" pathLength="1" style="--wd:.5s" d="M36 61h38" stroke-width="3"/>
   <path class="write" pathLength="1" style="--wd:1s" d="M36 70h24" stroke-width="3"/>
   <g class="seal"><circle cx="86" cy="74" r="14" fill="#107c10" stroke-width="3"/><path d="M79 74l5 5 9-10" stroke-width="3.5"/></g>
-</svg></div>
+</svg></span></div>
         <div class="body"><h3>Imposto de Renda e CPF</h3><p>Declaração em atraso, malha fina e CPF irregular resolvidos junto à Receita Federal, com calma e clareza.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20regularizar%20meu%20CPF%20ou%20Imposto%20de%20Renda." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
@@ -359,30 +378,14 @@
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Declarações pendentes</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span>
-  <span>Declarações pendentes</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span>
+  <span>Declarações pendentes</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span><span>Criação de sites</span>
+  <span>Declarações pendentes</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span><span>Criação de sites</span>
 </div></div>
 
 <section class="feature">
   <div class="wrap">
     <div class="split reveal" id="pf">
-      <div class="art cpf-art"><div class="hold"><svg class="cpfcard" viewBox="0 0 340 214" aria-hidden="true">
-  <defs><linearGradient id="cpfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
-  <rect x="0" y="0" width="340" height="214" rx="16" fill="url(#cpfg)"/>
-  <circle cx="262" cy="118" r="62" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
-  <circle cx="262" cy="118" r="38" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/>
-  <text x="22" y="34" fill="rgba(255,255,255,.85)" font-size="10" font-weight="600" letter-spacing="1">CADASTRO DE PESSOAS FÍSICAS</text>
-  <text x="22" y="84" fill="#fff" font-size="46" font-weight="800" letter-spacing="1">CPF</text>
-  <text x="22" y="112" fill="rgba(255,255,255,.75)" font-size="10">Número de inscrição</text>
-  <text x="22" y="134" fill="#fff" font-size="21" font-weight="700" letter-spacing="1">000.000.000-00</text>
-  <text x="22" y="160" fill="rgba(255,255,255,.75)" font-size="10">Nome</text>
-  <text x="22" y="180" fill="#fff" font-size="15" font-weight="600">SEU NOME AQUI</text>
-  <g class="stamp" transform="translate(248 170) rotate(-10)">
-    <rect x="-60" y="-19" width="140" height="38" rx="7" fill="rgba(255,255,255,.96)" stroke="#107c10" stroke-width="3.5"/>
-    <path d="M-48 0l7 7 13-14" stroke="#107c10" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="-22" y="7" fill="#107c10" font-size="18" font-weight="800" letter-spacing="1">REGULAR</text>
-  </g>
-</svg></div></div>
+      <div class="art g1 photo-art"><img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="chip-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>CPF regular</span></div>
       <div class="txt">
         <span class="eyebrow">Pessoa física</span>
         <h3>Seu CPF sem pendências.</h3>
@@ -392,27 +395,23 @@
       </div>
     </div>
     <div class="split rev reveal" id="pj">
-      <div class="art g2"><svg class="ill big" viewBox="0 0 160 140" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-  <path class="draw" pathLength="1" d="M14 124h132" stroke-width="3"/>
-  <rect class="draw" pathLength="1" x="36" y="28" width="56" height="96" rx="2" stroke-width="3"/>
-  <rect class="draw" pathLength="1" style="--dd:.3s" x="92" y="60" width="34" height="64" rx="2" stroke-width="3"/>
-  <g stroke="none" fill="#fff">
-    <rect class="win" x="46" y="40" width="10" height="10"/><rect class="win" style="--wl:.4s" x="59" y="40" width="10" height="10"/><rect class="win" style="--wl:.8s" x="72" y="40" width="10" height="10"/>
-    <rect class="win" style="--wl:1.2s" x="46" y="58" width="10" height="10"/><rect class="win" style="--wl:1.6s" x="59" y="58" width="10" height="10"/><rect class="win" style="--wl:2s" x="72" y="58" width="10" height="10"/>
-    <rect class="win" style="--wl:2.4s" x="46" y="76" width="10" height="10"/><rect class="win" style="--wl:2.8s" x="59" y="76" width="10" height="10"/><rect class="win" style="--wl:3.2s" x="72" y="76" width="10" height="10"/>
-    <rect class="win" style="--wl:.6s" x="100" y="72" width="8" height="8"/><rect class="win" style="--wl:1.8s" x="112" y="72" width="8" height="8"/>
-    <rect class="win" style="--wl:3s" x="100" y="88" width="8" height="8"/><rect class="win" style="--wl:2.2s" x="112" y="88" width="8" height="8"/>
-  </g>
-  <path class="draw" pathLength="1" style="--dd:.6s" d="M57 124v-20h14v20" stroke-width="3"/>
-  <path class="draw" pathLength="1" style="--dd:1s" d="M104 46l14-14 10 8 18-20" stroke-width="3"/>
-  <path class="draw" pathLength="1" style="--dd:1.6s" d="M136 20h10v10" stroke-width="3"/>
-</svg></div>
+      <div class="art g2 photo-art"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="chip-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>CNPJ em dia</span></div>
       <div class="txt">
         <span class="eyebrow">Empresas e MEI</span>
         <h3>Sua empresa em dia com o fisco.</h3>
         <p>Para MEI e pequenas empresas com declarações atrasadas, guias em aberto ou CNPJ com restrição.</p>
         <ul><li>Declarações pendentes da empresa</li><li>DAS e DASN-SIMEI do MEI</li><li>Parcelamentos e certidões</li></ul>
         <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20regularizar%20meu%20CNPJ." target="_blank" rel="noopener">Regularizar meu CNPJ</a>
+      </div>
+    </div>
+      <div class="split reveal" id="sites">
+      <div class="art g3 photo-art"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="chip-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Site no ar</span></div>
+      <div class="txt">
+        <span class="eyebrow">Novo serviço</span>
+        <h3>Também faço sites.</h3>
+        <p>Um site profissional para o seu negócio aparecer no Google e receber clientes pelo WhatsApp, como este que você está vendo.</p>
+        <ul><li>Visual moderno, com animações</li><li>Funciona no celular e no computador</li><li>Botão direto para o seu WhatsApp</li></ul>
+        <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20um%20or%C3%A7amento%20para%20criar%20um%20site." target="_blank" rel="noopener">Pedir orçamento do site</a>
       </div>
     </div>
   </div>
@@ -445,7 +444,7 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h4>Serviços</h4><a href="#servicos">Regularização de pendências</a><a href="#servicos">Declarações pendentes</a><a href="#servicos">Parcelamentos</a><a href="#servicos">Imposto de Renda</a></div>
+      <div><h4>Serviços</h4><a href="#servicos">Regularização de pendências</a><a href="#servicos">Declarações pendentes</a><a href="#servicos">Parcelamentos</a><a href="#servicos">Imposto de Renda</a><a href="#sites">Criação de sites</a></div>
       <div><h4>Para quem</h4><a href="#pf">Pessoa física</a><a href="#pj">MEI</a><a href="#pj">Pequenas empresas</a></div>
       <div><h4>Atendimento</h4><a href="#como">Como funciona</a><a href="#orcamento">Orçamento</a></div>
       <div><h4>Contato</h4><a href="https://wa.me/5531995585533" target="_blank" rel="noopener">WhatsApp (31) 99558-5533</a><a href="#">Belo Horizonte, MG</a></div>
