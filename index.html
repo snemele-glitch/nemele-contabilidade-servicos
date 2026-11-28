@@ -133,6 +133,27 @@
   .split li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:9px;border-left:3px solid #107c10;border-bottom:3px solid #107c10;transform:rotate(-45deg)}
   .split.rev .art{order:2}
 
+
+  /* Ilustrações próprias */
+  .card .img svg.lion,.card .img svg.painel{width:auto;height:78%}
+  .card:hover .img svg.lion{transform:scale(1.08) rotate(-3deg)}
+  .card:hover .img svg.painel{transform:scale(1.08)}
+  .g4.ir{background:linear-gradient(160deg,#ffcf1a 0%,#ff9f1c 55%,#e8661a 100%)}
+  .lion .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+  .ir-tag{position:absolute;left:16px;top:14px;background:rgba(0,0,0,.25);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:3px 8px;border-radius:2px}
+  .painel .stack{animation:bob 3.5s ease-in-out infinite}
+  .painel .lupa{transform-box:fill-box;transform-origin:center;animation:pulseL 2.4s ease-in-out infinite}
+  @keyframes pulseL{50%{transform:scale(1.12)}}
+  .cpf-art{background:linear-gradient(135deg,#e8f1fb,#d6e8fa)}
+  .cpf-art::before{border-color:rgba(0,103,184,.08)!important}
+  .cpf-art .hold{position:relative;width:78%;max-width:400px;transform:rotate(-6deg);animation:cardFloat 6s ease-in-out infinite;filter:drop-shadow(0 24px 30px rgba(0,50,120,.3))}
+  .split .art .cpfcard{width:100%;height:auto;display:block}
+  @keyframes cardFloat{50%{transform:rotate(-3deg) translateY(-10px)}}
+  .cpfcard .stamp{opacity:0;transition:opacity .5s .6s}
+  .split.on .cpfcard .stamp{opacity:1;animation:stampIn .5s .6s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes stampIn{from{transform:translate(248px,170px) rotate(-10deg) scale(2.2)}to{transform:translate(248px,170px) rotate(-10deg) scale(1)}}
+
   /* Faixa rolando */
   .marquee{overflow:hidden;background:var(--navy);padding:16px 0}
   .track{display:flex;gap:48px;width:max-content;animation:slide 34s linear infinite}
@@ -287,13 +308,40 @@
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20de%20ajuda%20com%20as%20obriga%C3%A7%C3%B5es%20do%20meu%20CNPJ." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
       <article class="card reveal">
-        <div class="img g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg></div>
+        <div class="img g3"><svg class="painel" viewBox="0 0 120 100" aria-hidden="true">
+  <rect x="10" y="14" width="86" height="58" rx="5" fill="none" stroke="#fff" stroke-width="4"/>
+  <path d="M53 72v12M36 88h34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <g class="stack">
+    <rect x="30" y="20" width="56" height="34" rx="5" fill="rgba(255,255,255,.35)"/>
+    <rect x="24" y="26" width="56" height="34" rx="5" fill="rgba(255,255,255,.6)"/>
+    <rect x="18" y="32" width="56" height="34" rx="5" fill="#fff"/>
+    <circle cx="46" cy="49" r="11" fill="#6b5bd6"/>
+    <text x="46" y="54" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">$</text>
+  </g>
+  <g class="lupa"><circle cx="92" cy="66" r="13" fill="#10b981" stroke="#fff" stroke-width="3"/>
+  <circle cx="90" cy="64" r="5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M94 68l4 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+</svg></div>
         <div class="body"><h3>Acompanhamento de parcelamentos</h3><p>Solicito o parcelamento, emito as guias todo mês e controlo os vencimentos para ele não ser cancelado.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20ajuda%20com%20parcelamento." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
       <article class="card reveal">
-        <div class="img g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></div>
-        <div class="body"><h3>Imposto de Renda e CPF</h3><p>Declarações em atraso, malha fina e CPF irregular resolvidos com calma e clareza.</p>
+        <div class="img g4 ir"><svg class="lion" viewBox="0 0 200 200" aria-hidden="true">
+  <polygon points="100.0,10.0 110.0,34.7 126.5,13.8 129.1,40.3 150.8,24.9 145.8,51.1 171.0,42.4 158.9,66.2 185.5,65.0 167.2,84.3 193.0,90.6 170.0,104.0 193.0,117.4 167.2,123.7 185.5,143.0 158.9,141.8 171.0,165.6 145.8,156.9 150.8,183.1 129.1,167.7 126.5,194.2 110.0,173.3 100.0,198.0 90.0,173.3 73.5,194.2 70.9,167.7 49.2,183.1 54.2,156.9 29.0,165.6 41.1,141.8 14.5,143.0 32.8,123.7 7.0,117.4 30.0,104.0 7.0,90.6 32.8,84.3 14.5,65.0 41.1,66.2 29.0,42.4 54.2,51.1 49.2,24.9 70.9,40.3 73.5,13.8 90.0,34.7" fill="#a8501a"/>
+  <polygon points="105.6,24.2 112.7,45.4 127.9,29.0 128.7,51.3 147.9,39.9 142.4,61.5 164.0,56.0 152.6,75.2 174.9,75.9 158.6,91.2 179.8,98.2 159.9,108.2 178.2,120.9 156.2,124.9 170.3,142.2 148.1,139.9 156.6,160.5 136.0,152.0 138.4,174.2 121.0,160.2 117.1,182.1 104.4,163.8 94.4,183.8 87.3,162.6 72.1,179.0 71.3,156.7 52.1,168.1 57.6,146.5 36.0,152.0 47.4,132.8 25.1,132.1 41.4,116.8 20.2,109.8 40.1,99.8 21.8,87.1 43.8,83.1 29.7,65.8 51.9,68.1 43.4,47.5 64.0,56.0 61.6,33.8 79.0,47.8 82.9,25.9 95.6,44.2" fill="#d9742a"/>
+  <circle cx="64" cy="62" r="15" fill="#f4bd5f"/><circle cx="64" cy="62" r="7" fill="#c86a28"/>
+  <circle cx="136" cy="62" r="15" fill="#f4bd5f"/><circle cx="136" cy="62" r="7" fill="#c86a28"/>
+  <path d="M100 52c30 0 50 22 50 54 0 34-22 56-50 56s-50-22-50-56c0-32 20-54 50-54z" fill="#f6c56b"/>
+  <path d="M100 58c-7 18-9 40-9 56h18c0-16-2-38-9-56z" fill="#f9d48a"/>
+  <path d="M74 92q9-7 18 0" stroke="#7a4318" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M108 92q9-7 18 0" stroke="#7a4318" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse class="eye" cx="83" cy="103" rx="5" ry="6" fill="#3a2410"/><ellipse class="eye" cx="117" cy="103" rx="5" ry="6" fill="#3a2410"/>
+  <circle cx="85" cy="101" r="1.6" fill="#fff"/><circle cx="119" cy="101" r="1.6" fill="#fff"/>
+  <circle cx="89" cy="136" r="17" fill="#fde6b8"/><circle cx="111" cy="136" r="17" fill="#fde6b8"/>
+  <path d="M90 119h20q2 0 0 3l-8 9q-2 2-4 0l-8-9q-2-3 0-3z" fill="#5b2f17"/>
+  <path d="M100 131v8M100 139q-6 6-12 2M100 139q6 6 12 2" stroke="#5b2f17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <g fill="#c98a4a"><circle cx="82" cy="134" r="1.6"/><circle cx="78" cy="140" r="1.6"/><circle cx="118" cy="134" r="1.6"/><circle cx="122" cy="140" r="1.6"/></g>
+</svg><span class="ir-tag">IR</span></div>
+        <div class="body"><h3>Imposto de Renda e CPF</h3><p>Declaração em atraso, malha fina e CPF irregular resolvidos junto à Receita Federal, com calma e clareza.</p>
         <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20regularizar%20meu%20CPF%20ou%20Imposto%20de%20Renda." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
     </div>
@@ -308,7 +356,23 @@
 <section class="feature">
   <div class="wrap">
     <div class="split reveal" id="pf">
-      <div class="art g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></div>
+      <div class="art cpf-art"><div class="hold"><svg class="cpfcard" viewBox="0 0 340 214" aria-hidden="true">
+  <defs><linearGradient id="cpfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+  <rect x="0" y="0" width="340" height="214" rx="16" fill="url(#cpfg)"/>
+  <circle cx="262" cy="118" r="62" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
+  <circle cx="262" cy="118" r="38" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/>
+  <text x="22" y="34" fill="rgba(255,255,255,.85)" font-size="10" font-weight="600" letter-spacing="1">CADASTRO DE PESSOAS FÍSICAS</text>
+  <text x="22" y="84" fill="#fff" font-size="46" font-weight="800" letter-spacing="1">CPF</text>
+  <text x="22" y="112" fill="rgba(255,255,255,.75)" font-size="10">Número de inscrição</text>
+  <text x="22" y="134" fill="#fff" font-size="21" font-weight="700" letter-spacing="1">000.000.000-00</text>
+  <text x="22" y="160" fill="rgba(255,255,255,.75)" font-size="10">Nome</text>
+  <text x="22" y="180" fill="#fff" font-size="15" font-weight="600">SEU NOME AQUI</text>
+  <g class="stamp" transform="translate(248 170) rotate(-10)">
+    <rect x="-60" y="-19" width="140" height="38" rx="7" fill="rgba(255,255,255,.96)" stroke="#107c10" stroke-width="3.5"/>
+    <path d="M-48 0l7 7 13-14" stroke="#107c10" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-22" y="7" fill="#107c10" font-size="18" font-weight="800" letter-spacing="1">REGULAR</text>
+  </g>
+</svg></div></div>
       <div class="txt">
         <span class="eyebrow">Pessoa física</span>
         <h3>Seu CPF sem pendências.</h3>
