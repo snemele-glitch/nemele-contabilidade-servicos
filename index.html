@@ -405,5 +405,40 @@
     requestAnimationFrame(draw);})();
 })();
 </script>
+<script>
+/* Música ambiente composta e gerada no próprio navegador (Web Audio API).
+   Composição original: não usa arquivo de áudio nem música de terceiros, portanto sem direitos autorais a pagar.
+   Navegadores só liberam som após a primeira interação do visitante, por isso ela começa no primeiro toque, clique ou tecla. */
+(function(){
+  var ctx,master,started=false,step=0;
+  var chords=[[48,55,60,64,71],[45,52,57,60,67],[41,48,53,57,64],[43,50,55,59,62]];
+  var scale=[72,74,76,79,81,84];
+  function f(m){return 440*Math.pow(2,(m-69)/12)}
+  function note(m,t,dur,vol,type){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f(m);o.detune.value=(Math.random()-.5)*8;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);
+  }
+  function bar(){
+    var t=ctx.currentTime+.05,c=chords[step%chords.length];
+    c.forEach(function(m){note(m,t,6.5,.05,'sine');note(m+12,t,6.5,.012,'triangle')});
+    for(var i=0;i<4;i++){if(Math.random()<.6)note(scale[Math.floor(Math.random()*scale.length)],t+i*1.25+Math.random()*.2,2.2,.035,'sine')}
+    step++;
+  }
+  function start(){
+    if(started)return;started=true;
+    evs.forEach(function(e){window.removeEventListener(e,start,true)});
+    try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+    master=ctx.createGain();master.gain.value=0;
+    var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+    var dl=ctx.createDelay();dl.delayTime.value=.42;var fb=ctx.createGain();fb.gain.value=.35;
+    master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);
+    ctx.resume();master.gain.linearRampToValueAtTime(.4,ctx.currentTime+3);
+    bar();setInterval(bar,5000);
+  }
+  var evs=['pointerdown','touchend','keydown','click'];
+  evs.forEach(function(e){window.addEventListener(e,start,true)});
+})();
+</script>
 </body>
 </html>
