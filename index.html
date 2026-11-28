@@ -3,305 +3,336 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nemele · Contadora | Regularização Fiscal</title>
+<title>Nemele Contabilidade | Regularização Fiscal</title>
 <meta name="description" content="Nemele, contadora CRC 124996 em Belo Horizonte. Regularização fiscal para pessoa física e jurídica: pendências, obrigações acessórias do CNPJ e parcelamentos.">
-<meta property="og:title" content="Nemele · Contadora | Regularização Fiscal">
-<meta property="og:description" content="Regularize sua situação fiscal com tranquilidade. Pessoa física e jurídica.">
+<meta property="og:title" content="Nemele Contabilidade | Regularização Fiscal">
+<meta property="og:description" content="Regularize seu CPF e seu CNPJ com uma contadora de verdade. Atendimento pelo WhatsApp.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#ffffff;
-    --bg-alt:#f5f5f7;
-    --card:#f5f5f7;
-    --card-on-alt:#ffffff;
-    --text:#1d1d1f;
-    --muted:#6e6e73;
-    --line:#d2d2d7;
-    --blue:#0071e3;
-    --blue-hover:#0077ed;
-    --green:#25d366;
-    --radius:22px;
-    --max:1024px;
+    --bg:#ffffff;--soft:#f2f2f2;--line:#e6e6e6;--text:#1a1a1a;--muted:#505050;
+    --blue:#0067b8;--blue-dark:#005da6;--navy:#0b2a4a;--teal:#00a4a6;--green:#25d366;
+    --max:1600px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.5;font-size:17px;
-  }
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Segoe UI Web",SegoeUI,system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 5%}
+  h1,h2,h3{font-weight:600;letter-spacing:-.01em}
 
   /* Navegação */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.8);
-    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(0,0,0,.08);
-  }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
-  .brand{font-weight:600;font-size:18px;color:var(--text);letter-spacing:-.01em}
-  .brand:hover{text-decoration:none}
-  .brand span{color:var(--muted);font-weight:400}
-  .links{display:flex;gap:28px;font-size:13px}
-  .links a{color:var(--text);opacity:.85}
-  .links a:hover{opacity:1;text-decoration:none}
+  .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;height:54px;gap:28px}
+  .logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;font-size:18px}
+  .logo:hover{text-decoration:none}
+  .mark{width:26px;height:26px;border-radius:4px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+  .logo .sep{width:1px;height:22px;background:#ccc}
+  .logo small{font-weight:600;font-size:15px}
+  .nav{display:flex;gap:4px;font-size:13px}
+  .nav a{color:var(--text);padding:16px 10px;border-bottom:2px solid transparent}
+  .nav a:hover{text-decoration:none;border-bottom-color:var(--text)}
+  .top .right{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--text)}
+  .top .right svg{width:18px;height:18px;color:var(--green)}
+  .burger{display:none;margin-left:auto;background:none;border:0;padding:8px;cursor:pointer}
+  .burger svg{width:22px;height:22px}
 
   /* Botões */
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--blue);color:#fff;border-radius:980px;
-    padding:12px 24px;font-size:17px;font-weight:500;border:0;cursor:pointer;
-    transition:background .2s;
-  }
-  .btn:hover{background:var(--blue-hover);text-decoration:none}
-  .btn-sm{padding:6px 14px;font-size:13px}
-  .link-arrow{font-size:17px;font-weight:500}
-  .link-arrow::after{content:" ›"}
+  .btn{display:inline-block;background:var(--blue);color:#fff;padding:11px 14px;font-weight:600;font-size:15px;border-radius:2px;border:2px solid var(--blue);transition:background .2s,transform .2s}
+  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+  .btn.ghost:hover{background:rgba(0,0,0,.05)}
+  .btn.white{background:#fff;color:var(--navy);border-color:#fff}
+  .more{font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .more::after{content:"›";font-size:20px;line-height:1;transition:transform .2s}
+  .more:hover::after{transform:translateX(4px)}
 
   /* Hero */
-  .hero{text-align:center;padding:96px 0 80px}
-  .eyebrow{color:var(--blue);font-weight:600;font-size:17px;margin-bottom:10px}
-  h1{font-size:clamp(40px,7vw,80px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
-  .hero p.lead{font-size:clamp(19px,2.4vw,26px);color:var(--muted);max-width:720px;margin:20px auto 0;line-height:1.35}
-  .hero .actions{margin-top:36px;display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap}
-  .hero .badge{margin-top:44px;display:inline-block;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:980px;padding:6px 16px}
+  .hero{position:relative;background:linear-gradient(110deg,#eef6fd 0%,#f7fbff 45%,#e6f4f4 100%);overflow:hidden}
+  #net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:520px;padding-top:56px;padding-bottom:56px}
+  .hero h1{font-size:clamp(34px,4.2vw,56px);line-height:1.12}
+  .rot{color:var(--blue);display:inline-block}
+  .rot span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes wordIn{from{opacity:0;transform:translateY(50%);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .hero p{font-size:clamp(17px,1.5vw,20px);color:var(--muted);margin:18px 0 28px;max-width:560px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero p.crc{margin:22px 0 0;font-size:13px;color:var(--muted)}
+  .hero-in>*{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero-in>*:nth-child(2){animation-delay:.12s}.hero-in>*:nth-child(3){animation-delay:.24s}.hero-in>*:nth-child(4){animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* Painel visual do hero */
+  .panel{position:relative;aspect-ratio:4/3;max-width:620px;justify-self:end;width:100%}
+  .panel .bg{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,var(--blue) 0%,#0a4f8f 50%,var(--teal) 100%);box-shadow:0 30px 60px -20px rgba(0,60,120,.45);overflow:hidden}
+  .panel .bg::before,.panel .bg::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+  .panel .bg::before{width:60%;aspect-ratio:1;right:-12%;top:-18%;animation:float 9s ease-in-out infinite}
+  .panel .bg::after{width:42%;aspect-ratio:1;left:-10%;bottom:-16%;animation:float 11s ease-in-out infinite reverse}
+  @keyframes float{50%{transform:translate(18px,-14px) scale(1.06)}}
+  .check{position:absolute;left:8%;top:14%;width:62%;background:#fff;border-radius:6px;padding:22px 22px 14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.35);animation:rise .9s .3s both}
+  .check h4{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .check li{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+  .check li:first-of-type{border-top:0}
+  .tick{width:22px;height:22px;border-radius:50%;border:2px solid #c8c8c8;display:grid;place-items:center;flex:none;transition:all .4s}
+  .tick svg{width:12px;height:12px;color:#fff;opacity:0;transform:scale(.4);transition:all .4s}
+  .check li.ok .tick{background:#107c10;border-color:#107c10}
+  .check li.ok .tick svg{opacity:1;transform:none}
+  .bubble{position:absolute;right:6%;bottom:12%;background:#fff;border-radius:6px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.35);animation:rise .9s .7s both,bob 4s 1.6s ease-in-out infinite;max-width:62%}
+  .bubble .av{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+  .bubble .av svg{width:22px;height:22px;color:#fff}
+  .bubble b{display:block;font-size:14px}
+  .bubble span{font-size:13px;color:var(--muted)}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+
+  /* Atalhos */
+  .quick{border-bottom:1px solid var(--line)}
+  .quick ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 44px;padding:28px 0}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text);font-size:14px;font-weight:600;min-width:96px}
+  .quick a:hover{text-decoration:none;color:var(--blue)}
+  .quick .ic{width:44px;height:44px;display:grid;place-items:center;color:var(--blue);transition:transform .3s}
+  .quick a:hover .ic{transform:translateY(-4px)}
+  .quick .ic svg{width:34px;height:34px}
 
   /* Seções */
-  section{padding:96px 0}
-  .alt{background:var(--bg-alt)}
-  h2{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700;text-align:center}
-  .sub{text-align:center;color:var(--muted);font-size:clamp(17px,2vw,21px);max-width:640px;margin:16px auto 0}
+  section{padding:64px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+  .head h2{font-size:clamp(26px,2.6vw,34px)}
+  .head p{color:var(--muted);margin-top:6px}
 
-  /* Cartões de serviço */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:56px}
-  .card{background:var(--card);border-radius:var(--radius);padding:36px 32px}
-  .alt .card{background:var(--card-on-alt)}
-  .icon{width:44px;height:44px;border-radius:12px;background:rgba(0,113,227,.1);color:var(--blue);display:grid;place-items:center;margin-bottom:20px}
-  .icon svg{width:24px;height:24px}
-  .card h3{font-size:24px;letter-spacing:-.015em;line-height:1.2;margin-bottom:10px}
-  .card p{color:var(--muted)}
-  .card ul{list-style:none;margin-top:14px}
-  .card li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
-  .card li:first-child{border-top:0}
+  /* Cartões estilo vitrine */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08),0 0 1px rgba(0,0,0,.1);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -10px rgba(0,0,0,.22)}
+  .card .img{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+  .card .img svg{width:64px;height:64px;transition:transform .5s;position:relative}
+  .card:hover .img svg{transform:scale(1.15) rotate(-6deg)}
+  .card .img::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);right:-20%;top:-35%}
+  .g1{background:linear-gradient(135deg,#0067b8,#2b88d8)}
+  .g2{background:linear-gradient(135deg,#00796b,#00a4a6)}
+  .g3{background:linear-gradient(135deg,#3b2d8f,#6b5bd6)}
+  .g4{background:linear-gradient(135deg,#b4480b,#e3832d)}
+  .card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{font-size:21px;line-height:1.25}
+  .card p{color:var(--muted);font-size:15px;flex:1}
 
-  /* Quem atendo */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
-  .big-card{border-radius:var(--radius);padding:48px 40px;background:var(--card-on-alt)}
-  .big-card .tag{font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-  .big-card h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:10px 0 14px}
-  .big-card p{color:var(--muted)}
+  /* Faixas lado a lado */
+  .feature{background:var(--soft)}
+  .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .split+.split{margin-top:32px}
+  .split .art{min-height:340px;height:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+  .split .art svg{width:120px;height:120px;color:#fff;position:relative}
+  .split .art::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;border:40px solid rgba(255,255,255,.1);animation:spin 30s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .split .txt{padding:48px 56px}
+  .split .eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+  .split h3{font-size:clamp(26px,2.4vw,34px);line-height:1.2;margin:10px 0 14px}
+  .split p{color:var(--muted);margin-bottom:12px}
+  .split ul{margin:6px 0 24px 0;list-style:none}
+  .split li{padding:6px 0 6px 28px;position:relative}
+  .split li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:9px;border-left:3px solid #107c10;border-bottom:3px solid #107c10;transform:rotate(-45deg)}
+  .split.rev .art{order:2}
 
-  /* Passos */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:56px;counter-reset:s}
-  .step{padding:8px 4px}
-  .step::before{counter-increment:s;content:counter(s);display:block;font-size:56px;font-weight:700;letter-spacing:-.03em;color:var(--blue);line-height:1;margin-bottom:14px}
-  .step h3{font-size:21px;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:16px}
-
-  /* Preço */
-  .price-box{max-width:560px;margin:56px auto 0;background:var(--card-on-alt);border-radius:28px;padding:56px 40px;text-align:center}
-  .price-box .from{color:var(--muted);font-size:17px}
-  .price{font-size:clamp(56px,9vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:8px 0 12px}
-  .price small{font-size:.4em;font-weight:600;vertical-align:top;margin-right:4px;position:relative;top:.35em}
-  .pay{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 30px}
-  .chip{background:var(--bg-alt);border-radius:980px;padding:6px 16px;font-size:14px;font-weight:500}
-  .note{color:var(--muted);font-size:14px;margin-top:20px}
-
-  /* CTA final */
-  .cta{text-align:center}
-  .cta .btn{margin-top:36px;font-size:19px;padding:16px 32px}
-  .phone{margin-top:18px;color:var(--muted);font-size:17px}
-
-  /* Rodapé */
-  footer{background:var(--bg-alt);color:var(--muted);font-size:12px;padding:28px 0}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
-
-  /* WhatsApp flutuante */
-  .wa-float{
-    position:fixed;right:20px;bottom:20px;z-index:60;
-    width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;
-    display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);
-    transition:transform .2s;
-  }
-  .wa-float:hover{transform:scale(1.06);text-decoration:none}
-  .wa-float svg{width:32px;height:32px}
-
-  /* Animação de entrada */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.on{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-
-  /* ===== Movimento ===== */
-  .hero{position:relative;overflow:hidden}
-  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .glow{position:absolute;width:720px;height:720px;left:50%;top:40%;transform:translate(-50%,-50%);
-    background:radial-gradient(circle,rgba(0,113,227,.18),rgba(124,77,255,.10) 40%,transparent 70%);
-    filter:blur(30px);z-index:0;animation:pulse 8s ease-in-out infinite;pointer-events:none}
-  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-46%,-54%) scale(1.15)}}
-  .hero .wrap{position:relative;z-index:1;will-change:transform,opacity}
-  .shine{background:linear-gradient(90deg,#0071e3,#7c4dff,#00a2ff,#0071e3);background-size:300% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-  @keyframes shine{to{background-position:300% 0}}
-  .rot{display:inline-block;position:relative;color:var(--blue);white-space:nowrap}
-  .rot span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.8,.2,1)}
-  @keyframes wordIn{from{opacity:0;transform:translateY(60%) rotateX(-60deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-  .hero .eyebrow,.hero h1,.hero .lead,.hero .actions,.hero .badge{opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
-  .hero h1{animation-delay:.1s}.hero .lead{animation-delay:.25s}.hero .actions{animation-delay:.4s}.hero .badge{animation-delay:.55s}
-  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-
-  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:#fff;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite}
-  .track span{font-weight:600;font-size:18px;color:var(--muted);white-space:nowrap}
-  .track span::before{content:"●";color:var(--blue);font-size:9px;vertical-align:middle;margin-right:14px}
+  /* Faixa rolando */
+  .marquee{overflow:hidden;background:var(--navy);padding:16px 0}
+  .track{display:flex;gap:48px;width:max-content;animation:slide 34s linear infinite}
+  .track span{color:#fff;font-weight:600;white-space:nowrap;opacity:.9}
+  .track span::before{content:"◆";color:var(--teal);font-size:10px;margin-right:14px;vertical-align:middle}
   @keyframes slide{to{transform:translateX(-50%)}}
 
-  .card,.big-card,.price-box{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-  .card:hover,.big-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px -16px rgba(0,113,227,.25)}
-  .card{position:relative;overflow:hidden}
-  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-    background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,113,227,.12),transparent 40%)}
-  .card:hover::after{opacity:1}
-  .icon{transition:transform .5s}
-  .card:hover .icon{transform:rotate(-8deg) scale(1.12)}
+  /* Passos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;margin-top:12px}
+  .step{border-top:4px solid var(--line);padding-top:20px;position:relative}
+  .step::after{content:"";position:absolute;left:0;top:-4px;height:4px;width:0;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .step.on::after{width:100%}
+  .step::before{counter-increment:s;content:"0" counter(s);font-size:14px;font-weight:700;color:var(--blue)}
+  .step h3{font-size:20px;margin:6px 0}
+  .step p{color:var(--muted);font-size:15px}
 
-  .reveal{transition-delay:var(--d,0s)}
-  .reveal.from-left{transform:translateX(-40px)}
-  .reveal.from-right{transform:translateX(40px)}
-  .reveal.zoom{transform:scale(.92)}
-  .reveal.on{transform:none}
+  /* Banner de orçamento */
+  .band{background:linear-gradient(110deg,var(--navy),#0a4f8f 60%,#0b6e8f);color:#fff;position:relative;overflow:hidden}
+  .band .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-top:64px;padding-bottom:64px;position:relative}
+  .band h2{font-size:clamp(28px,3vw,40px)}
+  .band p{opacity:.85;margin-top:8px;max-width:620px;font-size:18px}
+  .band .chips{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .band .chips span{border:1px solid rgba(255,255,255,.4);border-radius:2px;padding:4px 12px;font-size:14px}
+  .band::before{content:"";position:absolute;width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,164,166,.35),transparent 65%);right:-120px;top:-200px;animation:float 10s ease-in-out infinite}
 
-  .steps{position:relative}
-  .progress{height:3px;background:var(--line);border-radius:3px;margin-top:48px;overflow:hidden}
-  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0071e3,#7c4dff);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-  .progress.on i{width:100%}
-  .steps{margin-top:28px}
+  /* Rodapé */
+  footer{background:var(--soft);font-size:13px;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:44px 0 28px}
+  .cols h4{font-size:15px;color:var(--text);margin-bottom:12px}
+  .cols a{display:block;color:var(--muted);padding:4px 0}
+  .bottom{border-top:1px solid #d6d6d6;padding:18px 0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-  .wa-float{animation:bob 3s ease-in-out infinite}
+  /* WhatsApp flutuante */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:bob 3s ease-in-out infinite}
   .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);z-index:-1;animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
   @keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(1.8);opacity:0}}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .wa-float svg{width:30px;height:30px}
 
-  @media (prefers-reduced-motion:reduce){
-    .glow,.shine,.track,.wa-float,.wa-float::before,.rot span{animation:none}
-    .hero .eyebrow,.hero h1,.hero .lead,.hero .actions,.hero .badge{opacity:1;animation:none}
-    #net{display:none}
+  /* Revelar ao rolar */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.nav{display:none}.burger{display:block}.top .right{display:none}}
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:40px;padding-bottom:40px;gap:36px}
+    .panel{justify-self:stretch}
+    .split,.split.rev{grid-template-columns:1fr}.split.rev .art{order:0}
+    .split .art{min-height:200px}.split .txt{padding:32px 24px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:repeat(2,1fr)}
+    .quick ul{gap:16px 20px}
+    section{padding:48px 0}
   }
-
-  @media (max-width:760px){
-    .links{display:none}
-    .split{grid-template-columns:1fr}
-    section{padding:72px 0}
-    .hero{padding:72px 0 56px}
-    .big-card{padding:36px 28px}
-    .price-box{padding:44px 24px}
+  @media (max-width:560px){
     .wrap{padding:0 16px}
+    .cards,.steps{grid-template-columns:1fr}
+    .check{width:76%;left:6%;padding:16px 16px 10px}.check li{font-size:13px;padding:7px 0}
+    .panel{aspect-ratio:1/1.12}.check{top:8%}
+    .bubble{max-width:84%;right:4%;bottom:5%}
+    .quick a{min-width:80px;font-size:13px}
+  }
+  .menu{display:none;position:absolute;top:54px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  .menu a{display:block;padding:12px 4px;color:var(--text);border-bottom:1px solid var(--line)}
+  .menu.open{display:block}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.hero-in>*{opacity:1;transform:none}
+    #net{display:none}
   }
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Nemele <span>· Contadora</span></a>
-    <div class="links">
+    <a class="logo" href="#"><span class="mark">N</span><span>Nemele</span><span class="sep"></span><small>Contabilidade</small></a>
+    <nav class="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
-      <a href="#quem">Quem atendo</a>
+      <a href="#pf">Pessoa física</a>
+      <a href="#pj">Empresas e MEI</a>
       <a href="#como">Como funciona</a>
-      <a href="#preco">Orçamento</a>
-    </div>
-    <a class="btn btn-sm" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">Fale comigo</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+    <a class="right" href="https://wa.me/5531995585533" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>(31) 99558-5533</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-</nav>
-
-<header class="hero">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap" id="heroInner">
-    <p class="eyebrow">Regularização fiscal</p>
-    <h1>Seu <span class="rot" id="rot"><span>CPF</span></span> em dia.<br><span class="shine">Sem complicação.</span></h1>
-    <p class="lead">Eu cuido das pendências com a Receita, das obrigações do seu CNPJ e dos seus parcelamentos, para você voltar a ter tranquilidade.</p>
-    <div class="actions">
-      <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-      <a class="link-arrow" href="#servicos">Ver serviços</a>
-    </div>
-    <span class="badge">Contadora registrada · CRC 124996</span>
+  <div class="menu" id="menu">
+    <a href="#servicos">Serviços</a><a href="#pf">Pessoa física</a><a href="#pj">Empresas e MEI</a><a href="#como">Como funciona</a><a href="#orcamento">Orçamento</a>
+    <a href="https://wa.me/5531995585533" target="_blank" rel="noopener">WhatsApp (31) 99558-5533</a>
   </div>
 </header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></symbol>
+</svg>
+
+<main>
+<section class="hero" style="padding:0">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-in">
+      <h1>Seu <span class="rot" id="rot"><span>CPF</span></span> em dia,<br>com quem entende.</h1>
+      <p>Regularização fiscal para pessoa física e jurídica. Eu cuido das pendências com a Receita, das obrigações do seu CNPJ e dos seus parcelamentos.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">Fale comigo no WhatsApp</a>
+        <a class="btn ghost" href="#servicos">Conheça os serviços</a>
+      </div>
+      <p class="crc">Contadora registrada · CRC 124996 · Belo Horizonte, MG</p>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="bg"></div>
+      <div class="check">
+        <h4>Sua situação fiscal</h4>
+        <ul id="checks">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>CPF regular</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Declarações entregues</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Parcelamento em dia</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg></span>Certidão negativa</li>
+        </ul>
+      </div>
+      <div class="bubble"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></span><div><b>Nemele</b><span>Pode deixar, eu resolvo pra você!</span></div></div>
+    </div>
+  </div>
+</section>
+
+<nav class="quick" aria-label="Atalhos">
+  <ul class="wrap">
+    <li><a href="#pf"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>Regularizar CPF</a></li>
+    <li><a href="#pj"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/></svg></span>Regularizar CNPJ</a></li>
+    <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></span>DAS-MEI</a></li>
+    <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>DCTFWeb</a></li>
+    <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Parcelamentos</a></li>
+    <li><a href="#servicos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Certidões</a></li>
+  </ul>
+</nav>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Serviços em destaque</h2><p>Do diagnóstico até a última guia paga, com atendimento direto comigo.</p></div>
+      <a class="more" href="#orcamento">Pedir orçamento</a>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="img g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <div class="body"><h3>Regularização de pendências</h3><p>Levanto tudo o que está em aberto na Receita e resolvo, para você voltar a ter certidão negativa.</p>
+        <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20regularizar%20minhas%20pend%C3%AAncias." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="img g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <div class="body"><h3>Obrigações acessórias do CNPJ</h3><p>DCTFWeb, DAS e DASN-SIMEI do MEI e demais declarações entregues no prazo, sem multas.</p>
+        <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20de%20ajuda%20com%20as%20obriga%C3%A7%C3%B5es%20do%20meu%20CNPJ." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="img g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/></svg></div>
+        <div class="body"><h3>Acompanhamento de parcelamentos</h3><p>Solicito o parcelamento, emito as guias todo mês e controlo os vencimentos para ele não ser cancelado.</p>
+        <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20ajuda%20com%20parcelamento." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="img g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></div>
+        <div class="body"><h3>Imposto de Renda e CPF</h3><p>Declarações em atraso, malha fina e CPF irregular resolvidos com calma e clareza.</p>
+        <a class="more" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Preciso%20regularizar%20meu%20CPF%20ou%20Imposto%20de%20Renda." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
   <span>DCTFWeb</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span>
   <span>DCTFWeb</span><span>DAS-MEI</span><span>DASN-SIMEI</span><span>Imposto de Renda</span><span>Certidão negativa</span><span>Parcelamentos</span><span>Simples Nacional</span><span>Malha fina</span><span>CPF regular</span><span>CNPJ em dia</span>
 </div></div>
 
-<section id="servicos" class="alt">
+<section class="feature">
   <div class="wrap">
-    <h2 class="reveal">O que eu faço por você.</h2>
-    <p class="sub reveal">Atendimento próximo e direto, do diagnóstico até a última guia paga.</p>
-    <div class="grid">
-      <div class="card reveal zoom">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Regularização de pendências</h3>
-        <p>Levanto tudo o que está em aberto e resolvo, para você voltar a ter certidão negativa.</p>
-        <ul>
-          <li>Diagnóstico na Receita Federal</li>
-          <li>Débitos e declarações em atraso</li>
-          <li>Emissão de certidões</li>
-        </ul>
-      </div>
-      <div class="card reveal zoom">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-        <h3>Obrigações acessórias do CNPJ</h3>
-        <p>Entrego as declarações do seu CNPJ no prazo, evitando multas e bloqueios.</p>
-        <ul>
-          <li>DCTFWeb</li>
-          <li>DAS e DASN-SIMEI do MEI</li>
-          <li>Demais declarações da empresa</li>
-        </ul>
-      </div>
-      <div class="card reveal zoom">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h3M8 17h6"/></svg></div>
-        <h3>Acompanhamento de parcelamentos</h3>
-        <p>Solicito o parcelamento e acompanho cada parcela para ele não ser cancelado.</p>
-        <ul>
-          <li>Adesão a parcelamentos</li>
-          <li>Emissão mensal das guias</li>
-          <li>Controle de vencimentos</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="quem">
-  <div class="wrap">
-    <h2 class="reveal">Para quem precisa<br>se regularizar.</h2>
-    <div class="split" style="--card-on-alt:var(--bg-alt)">
-      <div class="big-card reveal from-left">
-        <span class="tag">Pessoa física</span>
+    <div class="split reveal" id="pf">
+      <div class="art g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></div>
+      <div class="txt">
+        <span class="eyebrow">Pessoa física</span>
         <h3>Seu CPF sem pendências.</h3>
-        <p>Imposto de Renda em atraso, malha fina, débitos e CPF irregular. Eu organizo tudo e resolvo com você.</p>
+        <p>Eu organizo sua situação com a Receita Federal e explico cada passo.</p>
+        <ul><li>Imposto de Renda em atraso</li><li>Malha fina</li><li>Débitos e CPF irregular</li></ul>
+        <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20regularizar%20meu%20CPF." target="_blank" rel="noopener">Regularizar meu CPF</a>
       </div>
-      <div class="big-card reveal from-right" style="--d:.12s">
-        <span class="tag">Pessoa jurídica</span>
-        <h3>Sua empresa em dia.</h3>
-        <p>MEI e pequenas empresas com declarações atrasadas, guias em aberto ou CNPJ com restrição.</p>
+    </div>
+    <div class="split rev reveal" id="pj">
+      <div class="art g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/></svg></div>
+      <div class="txt">
+        <span class="eyebrow">Empresas e MEI</span>
+        <h3>Sua empresa em dia com o fisco.</h3>
+        <p>Para MEI e pequenas empresas com declarações atrasadas, guias em aberto ou CNPJ com restrição.</p>
+        <ul><li>DCTFWeb e declarações da empresa</li><li>DAS e DASN-SIMEI do MEI</li><li>Parcelamentos e certidões</li></ul>
+        <a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Quero%20regularizar%20meu%20CNPJ." target="_blank" rel="noopener">Regularizar meu CNPJ</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="como" class="alt">
+<section id="como">
   <div class="wrap">
-    <h2 class="reveal">Simples assim.</h2>
-    <div class="progress reveal" id="prog"><i></i></div>
+    <div class="head reveal"><div><h2>Como funciona</h2><p>Quatro passos simples, tudo pelo WhatsApp.</p></div></div>
     <div class="steps">
       <div class="step reveal"><h3>Você me chama</h3><p>Uma mensagem no WhatsApp contando sua situação.</p></div>
       <div class="step reveal"><h3>Eu analiso</h3><p>Faço o diagnóstico e explico exatamente o que precisa ser feito.</p></div>
@@ -311,97 +342,73 @@
   </div>
 </section>
 
-<section id="preco">
+<section class="band" id="orcamento">
   <div class="wrap">
-    <h2 class="reveal">Orçamento sob medida.<br>Sem surpresa.</h2>
-    <p class="sub reveal">Cada situação é única. Me conte o seu caso e eu explico o que precisa ser feito antes de começar.</p>
-    <div class="price-box reveal zoom" style="background:var(--bg-alt)">
-      <p class="price" style="font-size:clamp(40px,6vw,60px)">Fale comigo</p>
-      <div class="pay">
-        <span class="chip" style="background:#fff">Pagamento à vista</span>
-        <span class="chip" style="background:#fff">Pix</span>
-      </div>
-      <div><a class="btn" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20regulariza%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">Pedir orçamento</a></div>
-      <p class="note">Orçamento sem compromisso pelo WhatsApp.</p>
+    <div class="reveal">
+      <h2>Orçamento sob medida, sem surpresa.</h2>
+      <p>Cada situação é única. Me conte o seu caso e eu explico o que precisa ser feito antes de começar.</p>
+      <div class="chips"><span>Pagamento à vista</span><span>Pix</span><span>Sem compromisso</span></div>
     </div>
+    <a class="btn white reveal" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20regulariza%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
   </div>
 </section>
-
-<section class="alt cta">
-  <div class="wrap">
-    <h2 class="reveal">Vamos colocar tudo em dia?</h2>
-    <p class="sub reveal">Me mande uma mensagem. Eu respondo pessoalmente.</p>
-    <a class="btn reveal" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
-      Chamar no WhatsApp
-    </a>
-    <p class="phone">(31) 99558-5533</p>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>Nemele · Contadora · CRC 124996 · Belo Horizonte, MG</span>
-    <span>WhatsApp <a href="https://wa.me/5531995585533" target="_blank" rel="noopener">(31) 99558-5533</a></span>
+    <div class="cols">
+      <div><h4>Serviços</h4><a href="#servicos">Regularização de pendências</a><a href="#servicos">Obrigações do CNPJ</a><a href="#servicos">Parcelamentos</a><a href="#servicos">Imposto de Renda</a></div>
+      <div><h4>Para quem</h4><a href="#pf">Pessoa física</a><a href="#pj">MEI</a><a href="#pj">Pequenas empresas</a></div>
+      <div><h4>Atendimento</h4><a href="#como">Como funciona</a><a href="#orcamento">Orçamento</a></div>
+      <div><h4>Contato</h4><a href="https://wa.me/5531995585533" target="_blank" rel="noopener">WhatsApp (31) 99558-5533</a><a href="#">Belo Horizonte, MG</a></div>
+    </div>
+    <div class="bottom"><span>Nemele · Contadora · CRC 124996</span><span>Pagamento à vista ou Pix</span></div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
-</a>
+<a class="wa-float" href="https://wa.me/5531995585533?text=Ol%C3%A1%2C%20Nemele!%20Vim%20pelo%20site%20e%20gostaria%20de%20regularizar%20minha%20situa%C3%A7%C3%A3o%20fiscal." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // atrasos em cascata para grupos
-  document.querySelectorAll('.grid,.steps').forEach(function(g){
-    Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*0.12)+'s')});
-  });
+  // menu do celular
+  var bg=document.getElementById('burger'),mn=document.getElementById('menu');
+  bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+  mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+  // atrasos em cascata
+  document.querySelectorAll('.cards,.steps').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*.12)+'s')})});
 
   // revelar ao rolar
   var els=document.querySelectorAll('.reveal');
-  function onShow(el){
-    el.classList.add('on');
-    if(el.id==='prog')el.classList.add('on');
-    var c=el.querySelector&&el.querySelector('#count');
-    if(c&&!reduce){var to=+c.dataset.to,t0=null;c.textContent='0';
-      requestAnimationFrame(function step(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)});}
-  }
-  if(!('IntersectionObserver' in window)||reduce){els.forEach(onShow)}
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){onShow(e.target);io.unobserve(e.target)}})},{threshold:.15});
-    els.forEach(function(e){io.observe(e)});}
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('on')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
 
   // palavra que alterna no título
   var words=['CPF','CNPJ','MEI','IR'],wi=0,rot=document.getElementById('rot');
   if(!reduce)setInterval(function(){wi=(wi+1)%words.length;rot.innerHTML='<span>'+words[wi]+'</span>'},2200);
 
-  // brilho que segue o mouse nos cartões
-  document.querySelectorAll('.card').forEach(function(c){
-    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();
-      c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
-  });
+  // checklist que vai se marcando
+  var li=document.querySelectorAll('#checks li'),k=0;
+  function tick(){if(k<li.length){li[k].classList.add('ok');k++;setTimeout(tick,700)}else{setTimeout(function(){li.forEach(function(l){l.classList.remove('ok')});k=0;setTimeout(tick,900)},3500)}}
+  if(reduce)li.forEach(function(l){l.classList.add('ok')});else setTimeout(tick,1200);
 
-  // hero com leve parallax ao rolar
-  var hi=document.getElementById('heroInner');
-  if(!reduce)window.addEventListener('scroll',function(){var y=window.scrollY;if(y<900){
-    hi.style.transform='translateY('+(y*0.25)+'px) scale('+(1-y/4000)+')';hi.style.opacity=1-y/700;}},{passive:true});
-
-  // rede de pontos animada no fundo
+  // rede de pontos animada no fundo do topo
   var cv=document.getElementById('net');if(!cv||reduce)return;
   var ctx=cv.getContext('2d'),W,H,pts=[],mouse={x:-999,y:-999},dpr=Math.min(window.devicePixelRatio||1,2);
   function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(W*H/16000);pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
+    var n=Math.round(W*H/18000);pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});}
   size();window.addEventListener('resize',size);
   cv.parentNode.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
   cv.parentNode.addEventListener('mouseleave',function(){mouse.x=mouse.y=-999});
   (function draw(){ctx.clearRect(0,0,W,H);
     for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
       if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-      var dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dm<140){p.x+=(p.x-mouse.x)/dm*.8;p.y+=(p.y-mouse.y)/dm*.8}
-      ctx.fillStyle='rgba(0,113,227,.45)';ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.283);ctx.fill();
+      var dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dm<140&&dm>0){p.x+=(p.x-mouse.x)/dm*.8;p.y+=(p.y-mouse.y)/dm*.8}
+      ctx.fillStyle='rgba(0,103,184,.35)';ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,6.283);ctx.fill();
       for(var j=i+1;j<pts.length;j++){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
-        if(d<120){ctx.strokeStyle='rgba(0,113,227,'+(0.18*(1-d/120))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
+        if(d<120){ctx.strokeStyle='rgba(0,103,184,'+(0.14*(1-d/120))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
     requestAnimationFrame(draw);})();
 })();
 </script>
